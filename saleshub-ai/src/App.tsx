@@ -1,13 +1,27 @@
-import { ThemeProvider } from 'styled-components';
-import { theme } from './styles/theme';
-import { AppRoutes } from './routes';
-import { GlobalStyle } from './styles/global';
-function App() {
+import { ThemeProvider } from "styled-components";
+
+import { darkTheme, lightTheme } from "./styles/theme";
+
+import { ThemeProviderCustom, useThemeContext } from "./context/ThemeContext";
+import { AppRoutes } from "./routes";
+import { GlobalStyle } from "./styles/global";
+
+function AppContent() {
+  const { isDark } = useThemeContext();
+
   return (
-    <ThemeProvider theme={theme}>
-      <GlobalStyle />
+    <ThemeProvider theme={isDark ? darkTheme : lightTheme}>
+      <GlobalStyle/>
       <AppRoutes />
     </ThemeProvider>
+  );
+}
+
+function App() {
+  return (
+    <ThemeProviderCustom>
+      <AppContent />
+    </ThemeProviderCustom>
   );
 }
 

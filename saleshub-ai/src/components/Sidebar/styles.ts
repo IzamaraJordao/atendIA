@@ -1,22 +1,39 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
-export const Container = styled.aside`
-  width: 280px;
+interface ContainerProps {
+  collapsed: boolean;
+}
+
+export const Container = styled.aside<ContainerProps>`
+  width: ${({ collapsed }) => (collapsed ? "90px" : "280px")};
+
   height: 100vh;
 
-  background: #0f172a;
+  background: ${({ theme }) => theme.colors.sidebar};
 
-  border-right: 1px solid rgba(139, 92, 246, 0.2);
+  border-right: 1px solid ${({ theme }) => theme.colors.border};
 
-  padding: 32px 24px;
+  padding: 24px;
+
+  transition: all 0.3s ease;
 `;
 
-export const Logo = styled.h1`
-  color: white;
-  font-size: 32px;
+interface LogoProps {
+  collapsed: boolean;
+}
+
+export const Logo = styled.h1<LogoProps>`
+  color: ${({ theme }) => theme.colors.text};
+
+  font-size: ${({ collapsed }) => (collapsed ? "0px" : "32px")};
+
+  transition: all 0.3s ease;
+
+  overflow: hidden;
+  white-space: nowrap;
 
   span {
-    color: #8b5cf6;
+    color: ${({ theme }) => theme.colors.primary};
   }
 `;
 
@@ -41,7 +58,7 @@ export const MenuItem = styled.button`
 
   border: none;
 
-  color: #94a3b8;
+  color: ${({ theme }) => theme.colors.text};
 
   border-radius: 12px;
 
@@ -51,10 +68,25 @@ export const MenuItem = styled.button`
 
   &:hover {
     background: rgba(139, 92, 246, 0.15);
-    color: white;
+    color: ${({ theme }) => theme.colors.text};
   }
 
   svg {
     font-size: 18px;
   }
+`;
+export const ToggleButton = styled.button`
+  width: 100%;
+
+  display: flex;
+  justify-content: flex-start;
+
+  background: transparent;
+  border: none;
+
+  cursor: pointer;
+
+  color: ${({ theme }) => theme.colors.text};
+
+  font-size: 22px;
 `;

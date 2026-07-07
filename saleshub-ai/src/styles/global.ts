@@ -1,4 +1,4 @@
-import { createGlobalStyle } from 'styled-components';
+import { createGlobalStyle } from "styled-components";
 
 export const GlobalStyle = createGlobalStyle`
   * {
@@ -15,7 +15,7 @@ export const GlobalStyle = createGlobalStyle`
   }
 
   body {
-    background: #030712;
+  background: ${({ theme }) => theme.colors.background};
     overflow-x: hidden;
     font-family: Inter, sans-serif;
   }

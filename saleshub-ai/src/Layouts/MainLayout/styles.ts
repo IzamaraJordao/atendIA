@@ -5,7 +5,7 @@ export const Container = styled.div`
 
   min-height: 100vh;
 
-  background: #030712;
+  background: ${({ theme }) => theme.colors.background};
 `;
 
 export const Content = styled.main`

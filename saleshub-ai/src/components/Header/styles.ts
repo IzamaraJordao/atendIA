@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const Container = styled.header`
   height: 80px;
@@ -12,10 +12,16 @@ export const Container = styled.header`
   border-bottom: 1px solid rgba(139, 92, 246, 0.2);
 
   h2 {
-    color: white;
+    color: ${({ theme }) => theme.colors.text};
   }
 
   div {
-    color: white;
+    color: ${({ theme }) => theme.colors.text};
+  }
+  button {
+    background: ${({ theme }) => theme.colors.sidebar};
+    color: ${({ theme }) => theme.colors.text};
+    border: none;
+    font-size: 28px;
   }
 `;

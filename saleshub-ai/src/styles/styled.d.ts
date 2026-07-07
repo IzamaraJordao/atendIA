@@ -1,13 +1,6 @@
 import 'styled-components';
-
+import { ThemeType } from './theme';
+/* eslint-disable @typescript-eslint/no-empty-object-type */
 declare module 'styled-components' {
-  export interface DefaultTheme {
-    colors: {
-      primary: string;
-      secondary: string;
-      background: string;
-      text: string;
-      white: string;
-    };
-  }
+  export interface DefaultTheme extends ThemeType {}
 }

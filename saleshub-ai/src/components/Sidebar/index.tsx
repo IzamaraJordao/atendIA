@@ -5,46 +5,54 @@ import {
   BsChatDots,
   BsBarChart,
   BsGear,
+  BsList,
 } from "react-icons/bs";
 
-import { Container, Logo, Menu, MenuItem } from "./styles";
+import { Container, Logo, Menu, MenuItem, ToggleButton } from "./styles";
+import { useState } from "react";
 
 export function Sidebar() {
+  const [collapsed, setCollapsed] = useState(false);
   return (
-    <Container>
-      <Logo>
+    <Container collapsed={collapsed}>
+      <Logo collapsed={collapsed}>
         Atend<span>IA</span>
       </Logo>
 
       <Menu>
         <MenuItem>
+          <ToggleButton onClick={() => setCollapsed(!collapsed)}>
+            <BsList />
+          </ToggleButton>
+        </MenuItem>
+        <MenuItem>
           <BsGrid />
-          Dashboard
+          {!collapsed && "Dasboard"}
         </MenuItem>
 
         <MenuItem>
           <BsPeople />
-          Clientes
+          {!collapsed && "Clientes"}
         </MenuItem>
 
         <MenuItem>
           <BsKanban />
-          Kanban
+          {!collapsed && "Kanban"}
         </MenuItem>
 
         <MenuItem>
           <BsChatDots />
-          Atendimento
+          {!collapsed && "Atendimento"}
         </MenuItem>
 
         <MenuItem>
           <BsBarChart />
-          Relatórios
+          {!collapsed && "Relatórios"}
         </MenuItem>
 
         <MenuItem>
           <BsGear />
-          Configurações
+          {!collapsed && "Configurações"}
         </MenuItem>
       </Menu>
     </Container>
