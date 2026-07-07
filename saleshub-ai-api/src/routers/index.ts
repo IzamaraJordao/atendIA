@@ -1,10 +1,11 @@
 import { router } from "../trpc";
-import { authRouter } from "./auth/auth.router";
-import { healthRouter } from "./health.router";
+
+import { authRouter } from "../routers/auth/auth.router";
+import { clientRouter } from "./client";
 
 export const appRouter = router({
-  health: healthRouter,
   auth: authRouter,
+  client: clientRouter,
 });
 
 export type AppRouter = typeof appRouter;

@@ -1,0 +1,16 @@
+{
+ "name": "atendia",
+  "private": true,
+  "workspaces": [
+    "saleshub-ai",
+    "saleshub-ai-api",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build"
+  },
+  "devDependencies": {
+    "turbo": "^2.10.4"
+  }
+}

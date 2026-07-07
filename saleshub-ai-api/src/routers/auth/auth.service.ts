@@ -14,23 +14,26 @@ export async function login(data: LoginInput) {
     throw new Error("Email ou senha inválidos.");
   }
 
-  const passwordMatch = await bcrypt.compare(
-    data.password,
-    user.password,
-  );
+  const passwordMatch = await bcrypt.compare(data.password, user.password);
 
   if (!passwordMatch) {
     throw new Error("Email ou senha inválidos.");
   }
 
-  const token = generateToken(user.id);
+  const token = generateToken({
+    userId: user.id,
+    companyId: user.companyId,
+    role: user.role,
+  });
 
   return {
-    token,
-    user: {
-      id: user.id,
-      name: user.name,
-      email: user.email,
-    },
-  };
+  token,
+  user: {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    companyId: user.companyId,
+    role: user.role,
+  },
+};
 }

@@ -13,18 +13,73 @@ enum UserRole {
   SELLER
 }
 
-model User {
+model Company {
   id        String   @id @default(uuid())
   name      String
-  email     String   @unique
-  password  String
-
-  role      UserRole @default(SELLER)
-
-  avatar    String?
-
-  isActive  Boolean  @default(true)
+  cnpj      String?  @unique
+  email     String?
+  phone     String?
+  logo       String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  users      User[]
+  clients    Client[]
+}
+
+model User {
+  id          String   @id @default(uuid())
+
+  companyId   String
+  company     Company  @relation(fields: [companyId], references: [id])
+
+  name        String
+  email       String   @unique
+  password    String
+
+  role        UserRole @default(SELLER)
+
+  avatar      String?
+
+  isActive    Boolean  @default(true)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+enum ClientStatus {
+  LEAD
+  CONTACTED
+  PROPOSAL
+  NEGOTIATION
+  CUSTOMER
+  LOST
+}
+
+model Client {
+  id          String        @id @default(uuid())
+
+  companyId   String
+  company     Company       @relation(fields: [companyId], references: [id])
+
+  name        String
+  email       String?
+  phone       String?
+
+  document    String?
+  companyName String?
+
+  source      String?
+
+  status      ClientStatus  @default(LEAD)
+
+  notes       String?
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([companyId])
+  @@index([status])
+  @@index([name])
 }
