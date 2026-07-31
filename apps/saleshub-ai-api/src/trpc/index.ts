@@ -3,7 +3,11 @@ import type { Context } from "../context";
 import { verifyToken } from "../lib/jwt";
 import { UserRole } from "@prisma/client";
 
-const t = initTRPC.context<Context>().create();
+import superjson from "superjson";
+
+const t = initTRPC.context<Context>().create({
+  transformer: superjson,
+});
 
 export const router = t.router;
 export const publicProcedure = t.procedure;

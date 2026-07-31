@@ -1,6 +1,6 @@
 import { router } from "../trpc";
 
-import { authRouter } from "../routers/auth/auth.router";
+import { authRouter } from "./auth/auth.router";
 import { clientRouter } from "./client";
 
 export const appRouter = router({

@@ -15,8 +15,30 @@ import {
   Divider,
   GoogleButton,
 } from "./styles";
-
+import { trpc } from "../../lib/trpc";
+import { useState } from "react";
 function Login() {
+    const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const loginMutation = trpc.auth.login.useMutation({
+    onSuccess(data) {
+      localStorage.setItem("@atendia/token", data.token);
+      console.log(data.user);
+    },
+
+    onError(error) {
+      alert(error.message);
+    },
+  });
+
+  function handleLogin() {
+    loginMutation.mutate({
+      email,
+      password,
+    });
+  }
+
   return (
     <Container>
       <LeftSide>
@@ -47,12 +69,23 @@ function Login() {
 
           <Form>
             <Label>E-mail</Label>
-            <Input placeholder="seu@email.com" />
+            <Input
+              placeholder="seu@email.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
 
             <Label>Senha</Label>
-            <Input type="password" placeholder="Digite sua senha" />
+            <Input
+              type="password"
+              placeholder="Digite sua senha"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
 
-            <Button>Entrar</Button>
+            <Button type="button" onClick={handleLogin}>
+              Entrar
+            </Button>
 
             <Divider>ou continue com</Divider>
 
