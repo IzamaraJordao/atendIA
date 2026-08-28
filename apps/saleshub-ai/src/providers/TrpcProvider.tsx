@@ -12,10 +12,10 @@ import { queryClient } from "../lib/queryClient";
 export function TrpcProvider({ children }: { children: React.ReactNode }) {
   const [client] = useState(() =>
     trpc.createClient({
-      transformer: superjson,
       links: [
         httpBatchLink({
           url: "http://localhost:3333/trpc",
+          transformer: superjson,
           headers() {
             const token = localStorage.getItem("@atendia/token");
 

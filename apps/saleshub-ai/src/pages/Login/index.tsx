@@ -17,14 +17,16 @@ import {
 } from "./styles";
 import { trpc } from "../../lib/trpc";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 function Login() {
     const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const navigate = useNavigate();
 
   const loginMutation = trpc.auth.login.useMutation({
     onSuccess(data) {
       localStorage.setItem("@atendia/token", data.token);
-      console.log(data.user);
+      navigate("/dashboard");
     },
 
     onError(error) {

@@ -5,7 +5,7 @@ import { clientRouter } from "./client";
 
 export const appRouter = router({
   auth: authRouter,
-  client: clientRouter,
+  clients: clientRouter,
 });
 
 export type AppRouter = typeof appRouter;

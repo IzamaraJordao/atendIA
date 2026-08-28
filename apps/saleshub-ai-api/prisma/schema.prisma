@@ -57,6 +57,15 @@ enum ClientStatus {
   LOST
 }
 
+enum ClientSource {
+  WEBSITE
+  WHATSAPP
+  INSTAGRAM
+  FACEBOOK
+  GOOGLE
+  INDICATION
+  MANUAL
+}
 model Client {
   id          String        @id @default(uuid())
 
@@ -70,7 +79,7 @@ model Client {
   document    String?
   companyName String?
 
-  source      String?
+  source      ClientSource?
 
   status      ClientStatus  @default(LEAD)
 

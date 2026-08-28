@@ -13,6 +13,10 @@ export const clientService = {
     return clientRepository.create(companyId, data);
   },
 
+  statuses(companyId: string) {
+    return clientRepository.statuses(companyId);
+  },
+
   list(companyId: string, filters: ListClientsInput) {
     return clientRepository.list(companyId, filters);
   },

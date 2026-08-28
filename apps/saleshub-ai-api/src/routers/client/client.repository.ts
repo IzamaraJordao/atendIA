@@ -1,5 +1,5 @@
 import { prisma } from "../../lib/prisma";
-import {
+import type {
   CreateClientInput,
   UpdateClientInput,
   ListClientsInput,
@@ -13,6 +13,23 @@ export const clientRepository = {
         ...data,
       },
     });
+  },
+
+  async statuses(companyId: string) {
+    const result = await prisma.client.findMany({
+      where: {
+        companyId,
+      },
+      distinct: ["status"],
+      select: {
+        status: true,
+      },
+      orderBy: {
+        status: "asc",
+      },
+    });
+
+    return result.map((client) => client.status);
   },
 
   async list(companyId: string, filters: ListClientsInput) {
@@ -76,20 +93,18 @@ export const clientRepository = {
       },
     });
   },
-
   async update(companyId: string, data: UpdateClientInput) {
-    await this.findById(companyId, data.id);
-
-    return prisma.client.update({
-      where: {
-        id: data.id,
-      },
-      data: {
-        ...data,
-        id: undefined,
-      },
-    });
-  },
+  return prisma.client.update({
+    where: {
+      id: data.id,
+      companyId,
+    },
+    data: {
+      ...data,
+      id: undefined,
+    },
+  });
+},
 
   async delete(companyId: string, id: string) {
     await this.findById(companyId, id);

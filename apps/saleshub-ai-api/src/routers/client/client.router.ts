@@ -5,7 +5,7 @@ import { router, protectedProcedure } from "../../trpc";
 import {
   createClientSchema,
   updateClientSchema,
-  listClientsSchema,
+  listClientSchema,
 } from "./client.schema";
 
 import { clientService } from "./client.service";
@@ -17,8 +17,12 @@ export const clientRouter = router({
       clientService.create(ctx.user.companyId, input),
     ),
 
+  statuses: protectedProcedure.query(({ ctx }) =>
+    clientService.statuses(ctx.user.companyId),
+  ),
+
   list: protectedProcedure
-    .input(listClientsSchema)
+    .input(listClientSchema)
     .query(({ ctx, input }) =>
       clientService.list(ctx.user.companyId, input),
     ),

@@ -10,9 +10,20 @@ import { createContext } from "./context";
 
 const app = express();
 
-app.use(cors());
+app.use(
+  cors({
+    origin: true,
+    credentials: true,
+  }),
+);
 
-app.use(helmet());
+// evita bloqueio (ERR_BLOCKED_BY_RESPONSE.NotSameOrigin) do fetch do navegador,
+// já que a API roda em uma origem/porta diferente do front
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: "cross-origin" },
+  }),
+);
 
 app.use(express.json());
 

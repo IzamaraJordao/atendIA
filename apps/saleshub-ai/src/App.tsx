@@ -1,4 +1,5 @@
 import { ThemeProvider } from "styled-components";
+import { Toaster } from "react-hot-toast";
 
 import { darkTheme, lightTheme } from "./styles/theme";
 
@@ -12,6 +13,7 @@ function AppContent() {
   return (
     <ThemeProvider theme={isDark ? darkTheme : lightTheme}>
       <GlobalStyle/>
+      <Toaster position="top-right" />
       <AppRoutes />
     </ThemeProvider>
   );

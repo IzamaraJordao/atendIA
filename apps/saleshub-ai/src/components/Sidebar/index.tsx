@@ -10,9 +10,12 @@ import {
 
 import { Container, Logo, Menu, MenuItem, ToggleButton } from "./styles";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 export function Sidebar() {
   const [collapsed, setCollapsed] = useState(false);
+  const navigate = useNavigate();
+
   return (
     <Container collapsed={collapsed}>
       <Logo collapsed={collapsed}>
@@ -25,17 +28,17 @@ export function Sidebar() {
             <BsList />
           </ToggleButton>
         </MenuItem>
-        <MenuItem>
+        <MenuItem onClick={() => navigate("/dashboard")}>
           <BsGrid />
           {!collapsed && "Dasboard"}
         </MenuItem>
 
-        <MenuItem>
+        <MenuItem onClick={() => navigate("/clientes")}>
           <BsPeople />
           {!collapsed && "Clientes"}
         </MenuItem>
 
-        <MenuItem>
+        <MenuItem onClick={() => navigate("/kanban")}>
           <BsKanban />
           {!collapsed && "Kanban"}
         </MenuItem>
